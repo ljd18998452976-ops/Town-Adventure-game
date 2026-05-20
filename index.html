@@ -3,507 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Town Adventure 小镇大冒险</title>
+  <title>Missing Puppy｜失踪的小狗</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
   <style>
-    body {
-      font-family: 'Noto Sans SC', sans-serif;
-      background: linear-gradient(180deg, #dff3ff 0%, #fef6d8 100%);
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
-    .card-panel {
-      background: rgba(255,255,255,0.92);
-      border: 4px solid #5b8def;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
-    }
-    .btn {
-      transition: all 0.2s ease;
-      box-shadow: 0 5px rgba(0,0,0,0.18);
-    }
-    .btn:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 2px rgba(0,0,0,0.18);
-    }
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-    #wheel {
-      border-radius: 50%;
-      border: 12px solid #3b6fd8;
-      background: conic-gradient(
-        #8ee3a8 0deg 60deg,
-        #ffd166 60deg 120deg,
-        #7fd8ff 120deg 180deg,
-        #ff9fb3 180deg 240deg,
-        #c7a6ff 240deg 300deg,
-        #ffb870 300deg 360deg
-      );
-      position: relative;
-      box-shadow: inset 0 0 22px rgba(0,0,0,0.18), 0 8px 20px rgba(0,0,0,0.16);
-      transition: transform 4s cubic-bezier(0.25, 1, 0.5, 1);
-      width: 100%;
-      height: 100%;
-    }
-    .wheel-section-content {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-    }
-    .wheel-emoji {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform-origin: center;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.25);
-    }
-    #spin-btn {
-      border: 6px solid #ff9d2f;
-      box-shadow: 0 6px #c46d00;
-      position: relative;
-    }
-    #spin-btn:active:not(:disabled) {
-      box-shadow: 0 2px #c46d00;
-      transform: translateY(4px);
-    }
-    #spin-btn::before {
-      content: '';
-      position: absolute;
-      top: -42px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 24px solid transparent;
-      border-right: 24px solid transparent;
-      border-bottom: 40px solid #ff4d6d;
-      filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.2));
-      z-index: 3;
-    }
-    .teams-table {
-      width: 100%;
-      border-collapse: collapse;
-      background: rgba(255,255,255,0.94);
-      border: 3px solid #4f83e2;
-      box-shadow: 4px 4px 10px rgba(0,0,0,0.12);
-    }
-    .teams-table th, .teams-table td {
-      border: 2px solid #4f83e2;
-      padding: 8px;
-      text-align: center;
-    }
-    .teams-table th {
-      background: #eaf2ff;
-      font-weight: 800;
-    }
-    .teams-table .active-col {
-      background: #fff5cd;
-      box-shadow: inset 0 0 10px rgba(255,193,7,0.35);
-    }
-    .asset-name {
-      font-weight: 800;
-      font-size: 1.05rem;
-    }
-    .modal-overlay {
-      background: rgba(0,0,0,0.58);
-    }
+    body{font-family:'Noto Sans SC',sans-serif;background:linear-gradient(180deg,#dff5ff 0%,#fff4d8 55%,#e7ffd9 100%);overflow-x:hidden;overflow-y:auto}.card-panel{background:rgba(255,255,255,.94);border:4px solid #5b8def;box-shadow:0 10px 24px rgba(0,0,0,.18)}.btn{transition:all .2s ease;box-shadow:0 5px rgba(0,0,0,.18)}.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px rgba(0,0,0,.18)}.btn:disabled{opacity:.55;cursor:not-allowed}#wheel{border-radius:50%;border:12px solid #3b6fd8;background:conic-gradient(#93e7a9 0deg 60deg,#ffd66e 60deg 120deg,#7fd8ff 120deg 180deg,#ff9fb3 180deg 240deg,#c7a6ff 240deg 300deg,#ffb870 300deg 360deg);position:relative;box-shadow:inset 0 0 22px rgba(0,0,0,.18),0 8px 20px rgba(0,0,0,.16);transition:transform 4s cubic-bezier(.25,1,.5,1);width:100%;height:100%}.wheel-section-content{position:absolute;width:100%;height:100%;top:0;left:0;pointer-events:none}.wheel-emoji{position:absolute;top:50%;left:50%;transform-origin:center;text-shadow:2px 2px 4px rgba(0,0,0,.25)}#spin-btn{border:6px solid #ff9d2f;box-shadow:0 6px #c46d00;position:relative}#spin-btn:active:not(:disabled){box-shadow:0 2px #c46d00;transform:translateY(4px)}#spin-btn::before{content:'';position:absolute;top:-42px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-bottom:40px solid #ff4d6d;filter:drop-shadow(2px 2px 2px rgba(0,0,0,.2));z-index:3}.teams-table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.94);border:3px solid #4f83e2;box-shadow:4px 4px 10px rgba(0,0,0,.12)}.teams-table th,.teams-table td{border:2px solid #4f83e2;padding:8px;text-align:center}.teams-table th{background:#eaf2ff;font-weight:800}.teams-table .active-col{background:#fff5cd;box-shadow:inset 0 0 10px rgba(255,193,7,.35)}.asset-name{font-weight:800;font-size:1.05rem}.modal-overlay{background:rgba(0,0,0,.58)}.story-tag{background:linear-gradient(90deg,#fff3b0,#ffe1ec);border:2px dashed #ff9d2f}.clue-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#f3f8ff;border:1px solid #b9d2ff;font-weight:700;margin:2px}.tiny-en{font-size:.78rem;color:#64748b;font-weight:700}
   </style>
 </head>
 <body class="w-screen min-h-screen flex items-center justify-center p-4">
   <div id="setup-screen" class="w-full max-w-lg mx-auto text-center">
-    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#2c5ec8] mb-3">🏙️ Town Adventure</h1>
-    <p class="text-lg sm:text-xl font-bold text-[#ff7b54] mb-6">小镇大冒险</p>
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#2c5ec8] mb-2">🐶 Missing Puppy</h1>
+    <p class="text-xl sm:text-2xl font-bold text-[#ff7b54] mb-5">失踪的小狗</p>
     <div class="card-panel p-6 sm:p-8 rounded-3xl">
+      <div class="story-tag rounded-2xl p-4 mb-5 text-left text-gray-700">
+        <p class="font-extrabold text-[#2c5ec8] text-lg mb-1">故事线 Story</p>
+        <p>小狗在小镇里走丢了！孩子们要去不同地点找线索，集齐 4 条线索就能找到小狗。</p>
+        <p class="tiny-en mt-1">The puppy is missing! Let’s find clues around the town.</p>
+      </div>
       <h2 class="text-2xl sm:text-3xl font-bold text-gray-700 mb-4">游戏设置</h2>
       <div class="mb-5">
         <label for="team-count" class="block text-lg sm:text-xl mb-2 text-gray-600">选择队伍数量（可修改下方默认名称）</label>
         <select id="team-count" class="w-full p-3 text-lg border-2 border-blue-300 rounded-xl bg-white">
-          <option value="2">2</option>
-          <option value="3">3</option>
-          <option value="4" selected>4</option>
-          <option value="5">5</option>
-          <option value="6">6</option>
+          <option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option>
         </select>
       </div>
       <div id="team-names-container" class="space-y-3 mb-6"></div>
       <div class="rounded-2xl bg-[#f6fbff] border-2 border-dashed border-[#90b9ff] p-4 text-left text-sm sm:text-base text-gray-700 mb-6">
         <p class="font-bold mb-2 text-[#2c5ec8]">推荐课堂句型：</p>
         <p>Where are you going? / I’m going to the park.</p>
-        <p>What can you see? / I can see animals, toys, books...</p>
+        <p>What did you find? / I found a footprint.</p>
+        <p>Is the puppy in the zoo? / Maybe!</p>
       </div>
-      <button id="start-game-btn" class="w-full bg-[#35b56a] hover:bg-[#279555] text-white font-bold py-3 sm:py-4 px-4 rounded-2xl text-xl sm:text-2xl btn">开始小镇冒险！</button>
+      <button id="start-game-btn" class="w-full bg-[#35b56a] hover:bg-[#279555] text-white font-bold py-3 sm:py-4 px-4 rounded-2xl text-xl sm:text-2xl btn">开始找小狗！</button>
     </div>
   </div>
-
   <div id="game-screen" class="hidden w-full max-w-7xl mx-auto flex-col lg:flex-row items-center justify-center gap-8">
     <div class="w-full lg:w-3/5 flex items-center justify-center">
       <div id="wheel-container" class="relative w-[300px] h-[300px] sm:w-[450px] sm:h-[450px] md:w-[500px] md:h-[500px] flex items-center justify-center mx-auto">
         <div id="wheel"></div>
         <div class="absolute w-full h-full flex items-center justify-center z-10">
-          <button id="spin-btn" class="w-[100px] h-[100px] sm:w-[120px] sm:h-[120px] rounded-full text-xl sm:text-2xl font-bold bg-[#4e8ef7] hover:bg-[#3c78db] text-white z-20" disabled>出发！</button>
+          <button id="spin-btn" class="w-[100px] h-[100px] sm:w-[120px] sm:h-[120px] rounded-full text-xl sm:text-2xl font-bold bg-[#4e8ef7] hover:bg-[#3c78db] text-white z-20" disabled>寻找！</button>
         </div>
       </div>
     </div>
     <div class="w-full lg:w-2/5 flex flex-col gap-5 items-center justify-start">
       <div class="w-full text-center p-4 rounded-2xl card-panel">
-        <p id="action-prompt" class="text-xl sm:text-2xl text-gray-700 min-h-[72px] flex items-center justify-center"></p>
+        <p id="action-prompt" class="text-xl sm:text-2xl text-gray-700 min-h-[78px] flex items-center justify-center"></p>
       </div>
       <div id="answer-controls" class="hidden justify-center gap-4 sm:gap-6 w-full">
         <button id="correct-btn" class="w-full bg-[#35b56a] hover:bg-[#279555] text-white font-bold py-3 px-6 rounded-xl text-lg sm:text-xl btn">✅ 回答正确</button>
         <button id="incorrect-btn" class="w-full bg-[#ef5a5a] hover:bg-[#da4141] text-white font-bold py-3 px-6 rounded-xl text-lg sm:text-xl btn">❌ 回答错误</button>
       </div>
-      <div id="controls" class="w-full">
-        <button id="start-round-btn" class="w-full bg-[#ff9d2f] hover:bg-[#f18700] text-white font-bold py-3 px-8 sm:py-4 sm:px-12 rounded-xl text-xl sm:text-2xl btn">开始游戏</button>
-      </div>
+      <div id="controls" class="w-full"><button id="start-round-btn" class="w-full bg-[#ff9d2f] hover:bg-[#f18700] text-white font-bold py-3 px-8 sm:py-4 sm:px-12 rounded-xl text-xl sm:text-2xl btn">开始游戏</button></div>
       <div id="teams-info-container" class="w-full"></div>
       <div id="rules-container" class="w-full text-center text-gray-700"></div>
-      <div class="w-full">
-        <button id="back-to-setup-btn" class="w-full bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-xl text-lg btn">↩ 返回设置</button>
-      </div>
+      <div class="w-full"><button id="back-to-setup-btn" class="w-full bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-xl text-lg btn">↩ 返回设置</button></div>
     </div>
   </div>
-
   <div id="modal-overlay" class="fixed inset-0 hidden items-center justify-center z-50 p-4 modal-overlay">
     <div id="victory-modal" class="card-panel p-8 sm:p-10 rounded-3xl text-center hidden flex-col items-center w-full max-w-md">
-      <h2 class="text-4xl sm:text-5xl font-bold text-[#ff9d2f] mb-4">🎉 太棒了！</h2>
+      <div class="text-7xl mb-3">🐶</div>
+      <h2 class="text-4xl sm:text-5xl font-bold text-[#ff9d2f] mb-4">找到小狗啦！</h2>
       <p id="victory-message" class="text-xl sm:text-2xl text-gray-800 mb-8"></p>
       <button onclick="location.reload()" class="bg-[#4e8ef7] hover:bg-[#3c78db] text-white font-bold py-3 px-8 rounded-xl text-xl btn">再玩一局</button>
     </div>
-    <div id="steal-modal" class="card-panel p-6 sm:p-8 rounded-3xl text-center hidden w-full max-w-lg">
-      <h2 class="text-2xl sm:text-3xl font-bold text-[#7d53de] mb-4">🧸 Toy Shop Surprise!</h2>
-      <p id="steal-prompt" class="text-lg sm:text-xl text-gray-700 mb-6">选择一个小礼物带走吧！</p>
-      <div id="steal-options" class="space-y-3 mb-2 max-h-72 overflow-y-auto"></div>
+    <div id="helper-modal" class="card-panel p-6 sm:p-8 rounded-3xl text-center hidden w-full max-w-lg">
+      <h2 class="text-2xl sm:text-3xl font-bold text-[#7d53de] mb-4">🧸 Toy Shop Helper</h2>
+      <p class="text-lg sm:text-xl text-gray-700 mb-6">玩具店老板给你一个提示！选一条别队已经找到的线索吧。</p>
+      <div id="helper-options" class="space-y-3 mb-2 max-h-72 overflow-y-auto"></div>
     </div>
   </div>
-
   <script>
-    window.onload = function() {
-      const setupScreen = document.getElementById('setup-screen');
-      const gameScreen = document.getElementById('game-screen');
-      const teamCountSelect = document.getElementById('team-count');
-      const teamNamesContainer = document.getElementById('team-names-container');
-      const startGameBtn = document.getElementById('start-game-btn');
-      const actionPrompt = document.getElementById('action-prompt');
-      const teamsInfoContainer = document.getElementById('teams-info-container');
-      const wheel = document.getElementById('wheel');
-      const startRoundBtn = document.getElementById('start-round-btn');
-      const spinBtn = document.getElementById('spin-btn');
-      const modalOverlay = document.getElementById('modal-overlay');
-      const victoryModal = document.getElementById('victory-modal');
-      const victoryMessage = document.getElementById('victory-message');
-      const stealModal = document.getElementById('steal-modal');
-      const stealOptions = document.getElementById('steal-options');
-      const answerControls = document.getElementById('answer-controls');
-      const correctBtn = document.getElementById('correct-btn');
-      const incorrectBtn = document.getElementById('incorrect-btn');
-      const rulesContainer = document.getElementById('rules-container');
-      const backToSetupBtn = document.getElementById('back-to-setup-btn');
-
-      let teams = [];
-      let currentPlayerIndex = 0;
-      let isSpinning = false;
-      let isBonusQuestion = false;
-      let currentWheelRotation = 0;
-      const defaultNames = ['小巴士队', '彩虹队', '星星队', '苹果队', '熊猫队', '泡泡队'];
-      const wheelSections = [
-        { result: 'park', emoji: '🛝', label: 'Park' },
-        { result: 'zoo', emoji: '🦁', label: 'Zoo' },
-        { result: 'supermarket', emoji: '🛒', label: 'Supermarket' },
-        { result: 'school', emoji: '🏫', label: 'School' },
-        { result: 'toyshop', emoji: '🧸', label: 'Toy Shop' },
-        { result: 'bonus', emoji: '⭐', label: 'Bonus' }
+    window.onload=function(){
+      const setupScreen=document.getElementById('setup-screen'),gameScreen=document.getElementById('game-screen'),teamCountSelect=document.getElementById('team-count'),teamNamesContainer=document.getElementById('team-names-container'),startGameBtn=document.getElementById('start-game-btn'),actionPrompt=document.getElementById('action-prompt'),teamsInfoContainer=document.getElementById('teams-info-container'),wheel=document.getElementById('wheel'),startRoundBtn=document.getElementById('start-round-btn'),spinBtn=document.getElementById('spin-btn'),modalOverlay=document.getElementById('modal-overlay'),victoryModal=document.getElementById('victory-modal'),victoryMessage=document.getElementById('victory-message'),helperModal=document.getElementById('helper-modal'),helperOptions=document.getElementById('helper-options'),answerControls=document.getElementById('answer-controls'),correctBtn=document.getElementById('correct-btn'),incorrectBtn=document.getElementById('incorrect-btn'),rulesContainer=document.getElementById('rules-container'),backToSetupBtn=document.getElementById('back-to-setup-btn');
+      let teams=[],currentPlayerIndex=0,isSpinning=false,isBonusQuestion=false,currentWheelRotation=0;
+      const defaultNames=['侦探小队','彩虹小队','星星小队','苹果小队','熊猫小队','泡泡小队'];
+      const wheelSections=[
+        {result:'park',emoji:'🐾',place:'Park',clue:'脚印',clueEn:'footprint'},
+        {result:'zoo',emoji:'🦁',place:'Zoo',clue:'动物朋友的提示',clueEn:'animal clue'},
+        {result:'supermarket',emoji:'🦴',place:'Supermarket',clue:'骨头',clueEn:'bone'},
+        {result:'school',emoji:'🖼️',place:'School',clue:'照片',clueEn:'photo'},
+        {result:'toyshop',emoji:'⚽',place:'Toy Shop',clue:'小球',clueEn:'ball'},
+        {result:'bonus',emoji:'⭐',place:'Bonus',clue:'星星提示',clueEn:'star clue'}
       ];
-
-      const synth = new Tone.Synth().toDestination();
-      const metalSynth = new Tone.MetalSynth({
-        frequency: 180,
-        envelope: { attack: 0.001, decay: 0.4, release: 0.2 },
-        harmonicity: 5.1,
-        modulationIndex: 32,
-        resonance: 4000,
-        octaves: 1.5
-      }).toDestination();
-      function playSound(note, duration = '8n') {
-        try { Tone.start(); synth.triggerAttackRelease(note, duration); } catch (e) { console.error(e); }
-      }
-      function playStarSound() {
-        try { Tone.start(); metalSynth.triggerAttackRelease('C5', '16n', Tone.now()); } catch (e) { console.error(e); }
-      }
-
-      function updateTeamNameInputs() {
-        const count = parseInt(teamCountSelect.value);
-        teamNamesContainer.innerHTML = '';
-        for (let i = 0; i < count; i++) {
-          const input = document.createElement('input');
-          input.type = 'text';
-          input.id = `team-name-${i}`;
-          input.placeholder = `队伍 ${i + 1} 名称`;
-          input.value = defaultNames[i] || `队伍 ${i + 1}`;
-          input.className = 'w-full p-3 text-lg border-2 border-blue-200 rounded-xl';
-          teamNamesContainer.appendChild(input);
-        }
-      }
-
-      teamCountSelect.addEventListener('change', updateTeamNameInputs);
-
-      startGameBtn.addEventListener('click', () => {
-        const count = parseInt(teamCountSelect.value);
-        teams = [];
-        for (let i = 0; i < count; i++) {
-          const nameInput = document.getElementById(`team-name-${i}`);
-          teams.push({
-            name: nameInput.value.trim() || `队伍 ${i + 1}`,
-            placeCards: 0,
-            stars: 0,
-            busTickets: 0
-          });
-        }
-        setupGame();
-      });
-
-      function setupGame() {
-        setupScreen.classList.add('hidden');
-        gameScreen.classList.remove('hidden');
-        gameScreen.classList.add('flex');
-        positionWheelEmojis();
-        currentPlayerIndex = -1;
-        updateUI();
-        actionPrompt.textContent = '请点击“开始游戏”，开启第一回合！';
-        rulesContainer.innerHTML = '<div class="card-panel rounded-2xl p-3 text-sm sm:text-base"><p class="font-bold text-[#2c5ec8]">获胜条件：集齐 📍地点卡 x2、⭐星星 x1、🚌巴士票 x1</p><p class="mt-1">转到 Park / Zoo 可获得地点卡；Supermarket 获得星星；School 获得巴士票；Toy Shop 可挑选别队的一个物品；Bonus 触发奖励题。</p></div>';
-      }
-
-      function positionWheelEmojis() {
-        wheel.innerHTML = '';
-        const wheelRadius = wheel.offsetWidth / 2;
-        const emojiSize = wheelRadius * 0.29;
-        const emojiTranslation = wheelRadius * 0.66;
-        wheelSections.forEach((section, index) => {
-          const angle = 60 * index + 30;
-          const contentDiv = document.createElement('div');
-          contentDiv.className = 'wheel-section-content';
-          const transformStyle = `translate(-50%, -50%) rotate(${angle}deg) translateY(-${emojiTranslation}px) rotate(-${angle}deg)`;
-          contentDiv.innerHTML = `<span class="wheel-emoji" style="font-size:${emojiSize}px; transform:${transformStyle};">${section.emoji}</span>`;
-          wheel.appendChild(contentDiv);
-        });
-      }
-
-      function updateUI() {
-        teamsInfoContainer.innerHTML = '';
-        const table = document.createElement('table');
-        table.className = 'teams-table text-base sm:text-lg';
-        let headerHtml = '<thead><tr><th class="w-1/4">收集物</th>';
-        teams.forEach((team, index) => {
-          headerHtml += `<th class="${index === currentPlayerIndex ? 'active-col' : ''}">${team.name}</th>`;
-        });
-        headerHtml += '</tr></thead>';
-
-        let bodyHtml = '<tbody>';
-        bodyHtml += '<tr><td class="asset-name">📍 地点卡</td>';
-        teams.forEach((team, index) => { bodyHtml += `<td class="${index === currentPlayerIndex ? 'active-col' : ''}">${team.placeCards} / 2</td>`; });
-        bodyHtml += '</tr>';
-        bodyHtml += '<tr><td class="asset-name">⭐ 星星</td>';
-        teams.forEach((team, index) => { bodyHtml += `<td class="${index === currentPlayerIndex ? 'active-col' : ''}">${team.stars} / 1</td>`; });
-        bodyHtml += '</tr>';
-        bodyHtml += '<tr><td class="asset-name">🚌 巴士票</td>';
-        teams.forEach((team, index) => { bodyHtml += `<td class="${index === currentPlayerIndex ? 'active-col' : ''}">${team.busTickets} / 1</td>`; });
-        bodyHtml += '</tr>';
-        bodyHtml += '</tbody>';
-
-        table.innerHTML = headerHtml + bodyHtml;
-        teamsInfoContainer.appendChild(table);
-      }
-
-      function startNextTurn() {
-        currentPlayerIndex = (currentPlayerIndex + 1) % teams.length;
-        updateUI();
-        actionPrompt.textContent = `轮到【${teams[currentPlayerIndex].name}】回答问题啦！`;
-        spinBtn.disabled = true;
-        isSpinning = false;
-        correctBtn.disabled = false;
-        incorrectBtn.disabled = false;
-        answerControls.classList.remove('hidden');
-        answerControls.classList.add('flex');
-      }
-
-      startRoundBtn.addEventListener('click', () => {
-        startRoundBtn.parentElement.classList.add('hidden');
-        startNextTurn();
-      });
-
-      correctBtn.addEventListener('click', () => {
-        correctBtn.disabled = true;
-        incorrectBtn.disabled = true;
-        answerControls.classList.add('hidden');
-        if (isBonusQuestion) {
-          isBonusQuestion = false;
-          teams[currentPlayerIndex].stars += 2;
-          playStarSound();
-          actionPrompt.textContent = '奖励题回答正确！获得 2 颗星星！';
-          setTimeout(() => checkWinAndSwitch(true), 1400);
-        } else {
-          playSound('C5');
-          actionPrompt.textContent = '回答正确！请点击“出发！”转动转盘！';
-          spinBtn.disabled = false;
-        }
-      });
-
-      incorrectBtn.addEventListener('click', () => {
-        correctBtn.disabled = true;
-        incorrectBtn.disabled = true;
-        answerControls.classList.add('hidden');
-        playSound('C3', '4n');
-        if (isBonusQuestion) isBonusQuestion = false;
-        actionPrompt.textContent = `【${teams[currentPlayerIndex].name}】回答错误，下一队继续！`;
-        setTimeout(startNextTurn, 1400);
-      });
-
-      spinBtn.addEventListener('click', () => {
-        if (isSpinning) return;
-        isSpinning = true;
-        spinBtn.disabled = true;
-        const randomExtraSpins = Math.floor(Math.random() * 6) + 5;
-        const randomStopAngle = Math.floor(Math.random() * 360);
-        const totalNewRotation = (randomExtraSpins * 360) + randomStopAngle;
-        currentWheelRotation += totalNewRotation;
-        wheel.style.transform = `rotate(${currentWheelRotation}deg)`;
-        const finalAngle = currentWheelRotation % 360;
-        const winningAngle = (360 - finalAngle) % 360;
-        const sectionIndex = Math.floor(winningAngle / 60);
-        const result = wheelSections[sectionIndex];
-        setTimeout(() => handleSpinResult(result), 4100);
-      });
-
-      function handleSpinResult(result) {
-        isSpinning = false;
-        const team = teams[currentPlayerIndex];
-        actionPrompt.innerHTML = `【${team.name}】来到了：<span class="text-3xl sm:text-4xl">${result.emoji}</span> ${result.label}`;
-        switch (result.result) {
-          case 'park':
-            team.placeCards += 1;
-            playSound('E4');
-            actionPrompt.innerHTML += '<br>在 Park 收集到 1 张地点卡！';
-            setTimeout(() => checkWinAndSwitch(true), 1400);
-            break;
-          case 'zoo':
-            team.placeCards += 1;
-            playSound('G4');
-            actionPrompt.innerHTML += '<br>在 Zoo 收集到 1 张地点卡！';
-            setTimeout(() => checkWinAndSwitch(true), 1400);
-            break;
-          case 'supermarket':
-            team.stars += 1;
-            playStarSound();
-            actionPrompt.innerHTML += '<br>在 Supermarket 收集到 1 颗星星！';
-            setTimeout(() => checkWinAndSwitch(true), 1400);
-            break;
-          case 'school':
-            team.busTickets += 1;
-            playSound('A5');
-            actionPrompt.innerHTML += '<br>在 School 拿到 1 张巴士票！';
-            setTimeout(() => checkWinAndSwitch(true), 1400);
-            break;
-          case 'toyshop':
-            handleToyShop();
-            break;
-          case 'bonus':
-            isBonusQuestion = true;
-            playSound('B4');
-            actionPrompt.innerHTML += '<br>请回答一个奖励问题，答对可得 2 颗星星！';
-            answerControls.classList.remove('hidden');
-            answerControls.classList.add('flex');
-            correctBtn.disabled = false;
-            incorrectBtn.disabled = false;
-            break;
-        }
-        updateUI();
-      }
-
-      function handleToyShop() {
-        actionPrompt.innerHTML += '<br>进入 Toy Shop！可以选一个小礼物哦！';
-        stealOptions.innerHTML = '';
-        let hasTargets = false;
-        teams.forEach((targetTeam, targetIndex) => {
-          if (targetIndex === currentPlayerIndex) return;
-
-          if (targetTeam.placeCards > 0) {
-            hasTargets = true;
-            const btn = document.createElement('button');
-            btn.className = 'block w-full bg-[#35b56a] hover:bg-[#279555] text-white font-bold py-2 px-4 rounded-xl btn mb-2';
-            btn.textContent = `从【${targetTeam.name}】拿 1 张 📍地点卡`;
-            btn.onclick = () => performSteal(targetIndex, 'placeCards');
-            stealOptions.appendChild(btn);
-          }
-          if (targetTeam.stars > 0) {
-            hasTargets = true;
-            const btn = document.createElement('button');
-            btn.className = 'block w-full bg-[#ffb02e] hover:bg-[#f09a00] text-white font-bold py-2 px-4 rounded-xl btn mb-2';
-            btn.textContent = `从【${targetTeam.name}】拿 1 颗 ⭐星星`;
-            btn.onclick = () => performSteal(targetIndex, 'stars');
-            stealOptions.appendChild(btn);
-          }
-          if (targetTeam.busTickets > 0) {
-            hasTargets = true;
-            const btn = document.createElement('button');
-            btn.className = 'block w-full bg-[#4e8ef7] hover:bg-[#3c78db] text-white font-bold py-2 px-4 rounded-xl btn mb-2';
-            btn.textContent = `从【${targetTeam.name}】拿 1 张 🚌巴士票`;
-            btn.onclick = () => performSteal(targetIndex, 'busTickets');
-            stealOptions.appendChild(btn);
-          }
-        });
-
-        if (!hasTargets) {
-          actionPrompt.innerHTML = '🧸 Toy Shop 里没有可以交换的小礼物，下一队继续！';
-          setTimeout(() => checkWinAndSwitch(true), 1400);
-          return;
-        }
-
-        const cancelBtn = document.createElement('button');
-        cancelBtn.className = 'block w-full bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-xl btn mt-3';
-        cancelBtn.textContent = '不拿了，继续游戏';
-        cancelBtn.onclick = () => {
-          modalOverlay.style.display = 'none';
-          stealModal.classList.add('hidden');
-          checkWinAndSwitch(true);
-        };
-        stealOptions.appendChild(cancelBtn);
-
-        modalOverlay.style.display = 'flex';
-        stealModal.classList.remove('hidden');
-      }
-
-      function performSteal(targetIndex, assetType) {
-        teams[targetIndex][assetType] -= 1;
-        teams[currentPlayerIndex][assetType] += 1;
-        playSound('C4');
-        if (assetType === 'stars') playStarSound();
-        modalOverlay.style.display = 'none';
-        stealModal.classList.add('hidden');
-        checkWinAndSwitch(true);
-      }
-
-      function checkWinAndSwitch(shouldSwitch) {
-        updateUI();
-        const winner = teams.find(t => t.placeCards >= 2 && t.busTickets >= 1 && t.stars >= 1);
-        if (winner) {
-          victoryMessage.textContent = `恭喜 ${winner.name} 集齐 2 张地点卡、1 张巴士票和 1 颗星星，完成了小镇大冒险！`;
-          modalOverlay.style.display = 'flex';
-          victoryModal.classList.remove('hidden');
-          victoryModal.classList.add('flex');
-          playSound('C6', '2n');
-        } else if (shouldSwitch) {
-          setTimeout(startNextTurn, 1400);
-        }
-      }
-
-      updateTeamNameInputs();
-      window.addEventListener('resize', positionWheelEmojis);
-      backToSetupBtn.addEventListener('click', () => location.reload());
+      const clueTypes=[
+        {key:'footprints',emoji:'🐾',name:'脚印',en:'footprint'},
+        {key:'animalClues',emoji:'🦁',name:'动物提示',en:'animal clue'},
+        {key:'bones',emoji:'🦴',name:'骨头',en:'bone'},
+        {key:'photos',emoji:'🖼️',name:'照片',en:'photo'},
+        {key:'balls',emoji:'⚽',name:'小球',en:'ball'},
+        {key:'starClues',emoji:'⭐',name:'星星提示',en:'star clue'}
+      ];
+      const synth=new Tone.Synth().toDestination();
+      const metalSynth=new Tone.MetalSynth({frequency:180,envelope:{attack:.001,decay:.4,release:.2},harmonicity:5.1,modulationIndex:32,resonance:4000,octaves:1.5}).toDestination();
+      function playSound(note,duration='8n'){try{Tone.start();synth.triggerAttackRelease(note,duration)}catch(e){console.error(e)}}
+      function playStarSound(){try{Tone.start();metalSynth.triggerAttackRelease('C5','16n',Tone.now())}catch(e){console.error(e)}}
+      function clueCount(t){return clueTypes.reduce((sum,c)=>sum+(t[c.key]||0),0)}
+      function updateTeamNameInputs(){const count=parseInt(teamCountSelect.value);teamNamesContainer.innerHTML='';for(let i=0;i<count;i++){const input=document.createElement('input');input.type='text';input.id=`team-name-${i}`;input.placeholder=`队伍 ${i+1} 名称`;input.value=defaultNames[i]||`队伍 ${i+1}`;input.className='w-full p-3 text-lg border-2 border-blue-200 rounded-xl';teamNamesContainer.appendChild(input)}}
+      teamCountSelect.addEventListener('change',updateTeamNameInputs);
+      startGameBtn.addEventListener('click',()=>{const count=parseInt(teamCountSelect.value);teams=[];for(let i=0;i<count;i++){const nameInput=document.getElementById(`team-name-${i}`);teams.push({name:nameInput.value.trim()||`队伍 ${i+1}`,footprints:0,animalClues:0,bones:0,photos:0,balls:0,starClues:0})}setupGame()});
+      function setupGame(){setupScreen.classList.add('hidden');gameScreen.classList.remove('hidden');gameScreen.classList.add('flex');positionWheelEmojis();currentPlayerIndex=-1;updateUI();actionPrompt.textContent='请点击“开始游戏”，一起去小镇找小狗！';rulesContainer.innerHTML='<div class="card-panel rounded-2xl p-3 text-sm sm:text-base"><p class="font-bold text-[#2c5ec8]">获胜条件：先集齐任意 4 条线索，就能找到小狗！</p><p class="mt-1"><span class="clue-chip">Park 🐾脚印</span><span class="clue-chip">Zoo 🦁动物提示</span><span class="clue-chip">Supermarket 🦴骨头</span><span class="clue-chip">School 🖼️照片</span><span class="clue-chip">Toy Shop ⚽小球</span><span class="clue-chip">Bonus ⭐星星提示</span></p></div>'}
+      function positionWheelEmojis(){wheel.innerHTML='';const wheelRadius=wheel.offsetWidth/2,emojiSize=wheelRadius*.29,emojiTranslation=wheelRadius*.66;wheelSections.forEach((section,index)=>{const angle=60*index+30,contentDiv=document.createElement('div');contentDiv.className='wheel-section-content';const transformStyle=`translate(-50%, -50%) rotate(${angle}deg) translateY(-${emojiTranslation}px) rotate(-${angle}deg)`;contentDiv.innerHTML=`<span class="wheel-emoji" style="font-size:${emojiSize}px; transform:${transformStyle};">${section.emoji}</span>`;wheel.appendChild(contentDiv)})}
+      function updateUI(){teamsInfoContainer.innerHTML='';const table=document.createElement('table');table.className='teams-table text-base sm:text-lg';let headerHtml='<thead><tr><th class="w-1/4">线索</th>';teams.forEach((team,index)=>{headerHtml+=`<th class="${index===currentPlayerIndex?'active-col':''}">${team.name}<br><span class="tiny-en">${clueCount(team)} / 4</span></th>`});headerHtml+='</tr></thead>';let bodyHtml='<tbody>';clueTypes.forEach(c=>{bodyHtml+=`<tr><td class="asset-name">${c.emoji} ${c.name}<br><span class="tiny-en">${c.en}</span></td>`;teams.forEach((team,index)=>{bodyHtml+=`<td class="${index===currentPlayerIndex?'active-col':''}">${team[c.key]||0}</td>`});bodyHtml+='</tr>'});bodyHtml+='</tbody>';table.innerHTML=headerHtml+bodyHtml;teamsInfoContainer.appendChild(table)}
+      function startNextTurn(){currentPlayerIndex=(currentPlayerIndex+1)%teams.length;updateUI();actionPrompt.textContent=`轮到【${teams[currentPlayerIndex].name}】回答问题啦！`;spinBtn.disabled=true;isSpinning=false;correctBtn.disabled=false;incorrectBtn.disabled=false;answerControls.classList.remove('hidden');answerControls.classList.add('flex')}
+      startRoundBtn.addEventListener('click',()=>{startRoundBtn.parentElement.classList.add('hidden');startNextTurn()});
+      correctBtn.addEventListener('click',()=>{correctBtn.disabled=true;incorrectBtn.disabled=true;answerControls.classList.add('hidden');if(isBonusQuestion){isBonusQuestion=false;teams[currentPlayerIndex].starClues+=1;playStarSound();actionPrompt.textContent='奖励题回答正确！获得 1 条 ⭐星星提示！';setTimeout(()=>checkWinAndSwitch(true),1400)}else{playSound('C5');actionPrompt.textContent='回答正确！请点击“寻找！”转动转盘！';spinBtn.disabled=false}});
+      incorrectBtn.addEventListener('click',()=>{correctBtn.disabled=true;incorrectBtn.disabled=true;answerControls.classList.add('hidden');playSound('C3','4n');if(isBonusQuestion)isBonusQuestion=false;actionPrompt.textContent=`【${teams[currentPlayerIndex].name}】回答错误，小狗还没找到，下一队继续！`;setTimeout(startNextTurn,1400)});
+      spinBtn.addEventListener('click',()=>{if(isSpinning)return;isSpinning=true;spinBtn.disabled=true;const randomExtraSpins=Math.floor(Math.random()*6)+5,randomStopAngle=Math.floor(Math.random()*360),totalNewRotation=randomExtraSpins*360+randomStopAngle;currentWheelRotation+=totalNewRotation;wheel.style.transform=`rotate(${currentWheelRotation}deg)`;const finalAngle=currentWheelRotation%360,winningAngle=(360-finalAngle)%360,sectionIndex=Math.floor(winningAngle/60),result=wheelSections[sectionIndex];setTimeout(()=>handleSpinResult(result),4100)});
+      function handleSpinResult(result){isSpinning=false;const team=teams[currentPlayerIndex];actionPrompt.innerHTML=`【${team.name}】来到了：<span class="text-3xl sm:text-4xl">${result.emoji}</span> ${result.place}`;switch(result.result){case'park':team.footprints+=1;playSound('E4');actionPrompt.innerHTML+='<br>在 Park 找到 1 条 🐾脚印线索！';setTimeout(()=>checkWinAndSwitch(true),1400);break;case'zoo':team.animalClues+=1;playSound('G4');actionPrompt.innerHTML+='<br>在 Zoo 问到了 1 条 🦁动物朋友的提示！';setTimeout(()=>checkWinAndSwitch(true),1400);break;case'supermarket':team.bones+=1;playStarSound();actionPrompt.innerHTML+='<br>在 Supermarket 找到 1 根 🦴骨头！';setTimeout(()=>checkWinAndSwitch(true),1400);break;case'school':team.photos+=1;playSound('A5');actionPrompt.innerHTML+='<br>在 School 找到 1 张 🖼️小狗照片！';setTimeout(()=>checkWinAndSwitch(true),1400);break;case'toyshop':team.balls+=1;playSound('B4');actionPrompt.innerHTML+='<br>在 Toy Shop 找到 1 个 ⚽小狗喜欢的球！';setTimeout(()=>checkWinAndSwitch(true),1400);break;case'bonus':isBonusQuestion=true;playSound('B4');actionPrompt.innerHTML+='<br>请回答奖励问题，答对可获得 1 条 ⭐星星提示！';answerControls.classList.remove('hidden');answerControls.classList.add('flex');correctBtn.disabled=false;incorrectBtn.disabled=false;break}updateUI()}
+      function checkWinAndSwitch(shouldSwitch){updateUI();const winner=teams.find(t=>clueCount(t)>=4);if(winner){victoryMessage.textContent=`恭喜 ${winner.name} 集齐了 ${clueCount(winner)} 条线索，成功找到了走丢的小狗！`;modalOverlay.style.display='flex';victoryModal.classList.remove('hidden');victoryModal.classList.add('flex');playSound('C6','2n')}else if(shouldSwitch){setTimeout(startNextTurn,1400)}}
+      updateTeamNameInputs();window.addEventListener('resize',positionWheelEmojis);backToSetupBtn.addEventListener('click',()=>location.reload())
     };
   </script>
 </body>
